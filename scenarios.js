@@ -9,12 +9,12 @@ const scenarios = [
     farmer: { name: 'Elena Reyes', location: 'Iloilo', initials: 'ER' },
     allocated: 2, dispatched: 2, receipt: 1, reported: 1,
     call: [
-      { speaker: 'agent', text: 'Hello, Elena. This is an automated seed-assistance follow-up. May we ask what you received? Please do not share any account or identity details.' },
-      { speaker: 'farmer', text: 'Yes. I collected one bag of seeds at the distribution point.' },
-      { speaker: 'agent', text: 'The allocation and dispatch records each show two bags. Your signed receipt shows one. Did you receive another bag separately?' },
-      { speaker: 'farmer', text: 'No, just the one bag. That is the quantity I signed for.' },
-      { speaker: 'agent', text: 'Thank you. Your report agrees with the receipt. We will prepare the one-bag gap for an officer to investigate; this does not approve a replacement.' },
-      { speaker: 'system', text: 'Conversation complete. Compare the allocation, dispatch, signed receipt and farmer report before recommending follow-up.' }
+      { speaker: 'agent', text: "Hello, Elena. I'm your automated seed-assistance assistant. Is now a good time to check what you received? You won't need to share any ID or bank details." },
+      { speaker: 'farmer', text: "Yes, that's fine. I collected one bag of seeds at the distribution point." },
+      { speaker: 'agent', text: "Thank you. Our records show two bags were sent, but your receipt lists one. Did you receive the second bag separately?" },
+      { speaker: 'farmer', text: "No, just one bag. That's what I collected, and that's what I signed for." },
+      { speaker: 'agent', text: "Thank you, Elena. I'll flag the one-bag difference for an officer to check. They'll review what happened before any replacement can be approved." },
+      { speaker: 'system', text: "The call is complete. Elena's report matches her receipt. The one-bag difference needs an officer's review." }
     ],
     evidence: [
       { id: 'allocation', title: 'Programme allocation', quantity: 2, detail: 'Seed-assistance allocation AL-104: two bags assigned to Elena Reyes. Eligibility is assessed separately.' },
@@ -32,12 +32,12 @@ const scenarios = [
     farmer: { name: 'Ramon Santos', location: 'Negros Occidental', initials: 'RS' },
     allocated: 2, dispatched: 2, receipt: 2, reported: 2,
     call: [
-      { speaker: 'agent', text: 'Hello, Ramon. This is an automated seed-assistance follow-up. May we check the quantity you received? No account or identity details are needed.' },
-      { speaker: 'farmer', text: 'Yes. I received both bags of seeds.' },
-      { speaker: 'agent', text: 'Your allocation, dispatch record and signed receipt each show two bags. To confirm, did you collect both bags together?' },
-      { speaker: 'farmer', text: 'Yes, I collected the two bags together and signed the receipt for both.' },
-      { speaker: 'agent', text: 'Thank you. Your report agrees with all three records. We will prepare a receipt-confirmation summary for the officer.' },
-      { speaker: 'system', text: 'Conversation complete. All four quantities agree. The result concerns receipt only, not identity or future eligibility.' }
+      { speaker: 'agent', text: "Hello, Ramon. I'm your automated seed-assistance assistant. Is now a good time to check what you received? You won't need to share any ID or bank details." },
+      { speaker: 'farmer', text: "Yes, of course. I received both bags of seeds." },
+      { speaker: 'agent', text: "Thank you. All three records show two bags. Did you collect both bags together?" },
+      { speaker: 'farmer', text: "Yes, I collected them together. I also signed the receipt for both bags." },
+      { speaker: 'agent', text: "Thank you, Ramon. That matches our records. I'll add your confirmation to the case for the officer." },
+      { speaker: 'system', text: "The call is complete. Ramon's report matches all three records. There is no delivery difference to investigate." }
     ],
     evidence: [
       { id: 'allocation', title: 'Programme allocation', quantity: 2, detail: 'Seed-assistance allocation AL-208: two bags assigned to Ramon Santos. Eligibility is assessed separately.' },
@@ -55,8 +55,8 @@ const scenarios = [
     farmer: { name: 'Lina Cruz', location: 'Leyte', initials: 'LC' },
     allocated: 2, dispatched: 2, receipt: 2, reported: null,
     call: [
-      { speaker: 'system', text: 'Contact attempt started. No conversation has taken place.' },
-      { speaker: 'system', text: 'No answer. There is no farmer report to compare with the delivery records. Keep receipt confirmation pending and recommend another contact attempt.' }
+      { speaker: 'system', text: "We're trying to reach Lina to check whether she received her seeds." },
+      { speaker: 'system', text: "There's no answer. We can't confirm receipt without speaking to Lina. Keep the case open and arrange another contact attempt." }
     ],
     evidence: [
       { id: 'allocation', title: 'Programme allocation', quantity: 2, detail: 'Seed-assistance allocation AL-312 records two bags assigned to Lina Cruz.' },

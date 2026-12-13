@@ -99,7 +99,11 @@
       activeAudio = audio;
       audio.preload = 'auto';
       audio.volume = .95;
-      audio.onplaying = () => { if (activeAudio === audio) started('local', clip.voice, true); };
+      const caseClips = Object.entries(globalThis.Ugnay.voiceClips || {}).filter(([key]) => key.startsWith(`${scenarioId}:`)).map(([, item]) => item);
+      const agentClip = caseClips.find((item) => item.speaker === 'agent');
+      const farmerClip = caseClips.find((item) => item.speaker === 'farmer');
+      const distinct = agentClip && farmerClip ? agentClip.voice !== farmerClip.voice : undefined;
+      audio.onplaying = () => { if (activeAudio === audio) started('local', clip.voice, distinct); };
       audio.onended = () => { if (activeAudio === audio) finish(); };
       audio.onerror = () => { if (activeAudio === audio) speechFallback(); };
       startTimer = setTimeout(speechFallback, 6000);

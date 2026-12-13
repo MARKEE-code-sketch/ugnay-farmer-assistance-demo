@@ -13,10 +13,14 @@ function setupDemo() {
       $('audio-note').hidden = false;
       updateControls();
     },
-    onStart({ voiceName, distinctVoices }) {
+    onStart({ source, voiceName, distinctVoices }) {
       if (state !== 'playing') return;
       $('audio-note').textContent = distinctVoices === false ? 'This browser exposes fewer than two English voices. The speakers use different pacing and pitch; another installed voice is needed for two distinct speakers.' : `Synthetic voice: ${voiceName || 'local audio'} · gentle pacing`;
       $('audio-note').hidden = distinctVoices !== false;
+      if (source === 'browser' && Object.keys(globalThis.Ugnay.voiceClips || {}).length) {
+        $('audio-note').textContent = 'Using a backup browser voice because the recorded audio is unavailable. Keep the audio files with the demo for the intended voices.';
+        $('audio-note').hidden = false;
+      }
     }
   });
   const supportsSpeech = player.available;
@@ -190,7 +194,11 @@ function setupDemo() {
       nextTurn();
     };
     if (narration && supportsSpeech) {
-      player.play(turn, { scenarioId: scenario.id, index: count - 1, onEnd: advance });
+      player.play(turn, { scenarioId: scenario.id, index: count - 1, onEnd: () => {
+        if (token !== generation || state !== 'playing') return;
+        clearTimeout(timer);
+        timer = setTimeout(advance, 400);
+      } });
     } else {
       timer = setTimeout(advance, Math.min(11000, Math.max(3600, turn.text.split(' ').length * 220)));
     }
